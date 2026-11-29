@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-11-29
+
+### Changed
+
+- The product section shows six new screens of the web application `v0.7.1` with its demonstration data: overview, bookings, booking detail with the messages to the guest, room availability, inventory and access control. The captions are in English and Spanish.
+- Every link to the web application (sign in, each plan's sign-up, the product action and the footer) opens the version published on GitHub Pages, `https://team-coworkers.github.io/hostera-frontend/`, instead of the one on Render.
+
+### Verified
+
+- No horizontal overflow on the homepage, sales and terms pages at 360, 390, 768 and 1280 px, in English and Spanish; the mobile menu opens with its links and the sign-in action.
+
 ## [0.6.2] - 2026-11-14
 
 ### Added
