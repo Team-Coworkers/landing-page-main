@@ -10,6 +10,11 @@ const VIDEO_IDS = {
 };
 
 (() => {
+  const t = (key) => {
+    const lang = document.documentElement.lang.startsWith("es") ? "es" : "en";
+    const text = { en: { "videos.play": "Play video", "videos.youtube": "Watch on YouTube" }, es: { "videos.play": "Reproducir video", "videos.youtube": "Ver en YouTube" } };
+    return text[lang][key];
+  };
   const isVideoId = (id) => /^[A-Za-z0-9_-]{11}$/.test(id);
   const section = document.querySelector("[data-videos]");
   if (!section) return;
@@ -21,16 +26,39 @@ const VIDEO_IDS = {
     if (!isVideoId(id)) return;
 
     const caption = figure.querySelector("figcaption");
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-    iframe.title = caption ? caption.textContent.trim() : "Hostera video";
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-    figure.querySelector("[data-video-frame]").append(iframe);
+    const frame = figure.querySelector("[data-video-frame]");
+    const label = () => (caption ? caption.textContent.trim() : "Hostera video");
+
+    // Show the YouTube thumbnail first and load the player only when the visitor
+    // presses play: the page loads faster and the player always starts with a frame.
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "video__play";
+    play.style.backgroundImage = `url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
+    play.innerHTML = '<span class="video__play-icon" aria-hidden="true"></span>';
+    play.setAttribute("aria-label", `${t("videos.play")}: ${label()}`);
+    play.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = label();
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      play.replaceWith(iframe);
+      iframe.focus();
+    });
+    frame.append(play);
+
+    const watch = document.createElement("a");
+    watch.className = "video__youtube";
+    watch.href = `https://www.youtube.com/watch?v=${id}`;
+    watch.target = "_blank";
+    watch.rel = "noopener";
+    watch.textContent = t("videos.youtube");
+    if (caption) caption.after(watch);
+
     figure.hidden = false;
-    frames.push({ iframe, caption });
+    frames.push({ play, watch, label });
 
     document.querySelectorAll(`[data-video-link="${key}"]`).forEach((link) => {
       link.hidden = false;
@@ -45,8 +73,11 @@ const VIDEO_IDS = {
 
   // Keep each iframe title in the language the visitor chose.
   document.addEventListener("hostera:languagechange", () => {
-    frames.forEach(({ iframe, caption }) => {
-      if (caption) iframe.title = caption.textContent.trim();
+    frames.forEach(({ play, watch, label }) => {
+      play.setAttribute("aria-label", `${t("videos.play")}: ${label()}`);
+      watch.textContent = t("videos.youtube");
+      const iframe = play.isConnected ? null : watch.closest("figure").querySelector("iframe");
+      if (iframe) iframe.title = label();
     });
   });
 })();
