@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.3] - 2026-11-30
+
+### Removed
+
+- The "Meet the team" card of the team section. It repeated the About the Team video that is already in the videos section, so the team section now shows only its introduction and the five members.
+
 ## [0.7.2] - 2026-11-30
 
 ### Fixed
