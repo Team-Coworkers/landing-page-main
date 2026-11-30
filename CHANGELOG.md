@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-11-30
+
+### Fixed
+
+- The two videos of the landing page showed an empty box in some browsers. Each video now shows its YouTube thumbnail with a play button, loads the player from `youtube.com` only when the visitor presses play, and has a "Watch on YouTube" link below its caption, in English and Spanish.
+
 ## [0.7.0] - 2026-11-29
 
 ### Changed
