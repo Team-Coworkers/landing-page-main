@@ -62,6 +62,10 @@ const VIDEO_IDS = {
 
     document.querySelectorAll(`[data-video-link="${key}"]`).forEach((link) => {
       link.hidden = false;
+      if (link.classList.contains("media-card")) {
+        link.classList.add("media-card--thumb");
+        link.style.backgroundImage = `url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
+      }
     });
   });
 
